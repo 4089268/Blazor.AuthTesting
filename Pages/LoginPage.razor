@@ -1,0 +1,64 @@
+﻿@page "/logearse"
+@layout EmptyLayout
+@using BitzArt.Blazor.Auth
+@using Blazor.AuthTesting.Data
+@inject NavigationManager NavigationManager;
+@inject IUserService<LoginPayload> userService
+
+<h3>Iniciar Sesion</h3>
+
+<div class="card mt-4 p-4 shadow-sm">
+    <div class="card-body">
+        <EditForm Model="@LoginPayload" OnValidSubmit="HandleValidSubmit">
+            <div class="mb-3">
+                <label for="" class="form-label">Usuario</label>
+                <input
+                    type="text"
+                    name="usuario"
+                    id="usuario"
+                    class="form-control"
+                    placeholder=""
+                    aria-describedby="helpId"
+                    @bind="LoginPayload.Usuario"
+                />
+            </div>
+
+            <div class="mb-3">
+                <label for="" class="form-label">Password</label>
+                <input
+                    type="password"
+                    class="form-control"
+                    name="password"
+                    id="password"
+                    placeholder=""
+                    @bind="LoginPayload.Password"
+                />
+            </div>
+
+            <div class="mb-3 row">
+                <div class="offset-sm-4 col-sm-8">
+                    <button type="submit" class="btn btn-primary">
+                        Iniciar Sesion
+                    </button>
+                </div>
+            </div>
+        </EditForm>
+    </div>
+</div>
+
+
+
+
+@code
+{
+    private LoginPayload LoginPayload {get;set;} = new();
+
+    private async Task HandleValidSubmit()
+    {
+        var authenticationResult = await userService.SignInAsync(LoginPayload);
+
+        // Refresh the page after signing in
+        // to let Blazor know that the user's authentication state has changed
+        NavigationManager.NavigateTo("/", true);
+    }
+}
